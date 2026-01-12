@@ -1,0 +1,59 @@
+<!-- 🔄 LOADING -->
+<div *ngIf="loading" class="text-center mt-5">
+  <h3>Loading Result...</h3>
+</div>
+
+<!-- ✅ RESULT -->
+<div
+  class="container mt-4"
+  *ngIf="!loading && data?.status === 'Success'">
+
+  <h2 class="text-center text-primary">
+    DigiCoders Assessment Result
+  </h2>
+
+  <p class="text-center fw-bold">
+    Name: {{ data.username }} |
+    Quiz Code: {{ data.quizcode }}
+  </p>
+
+  <table class="table table-bordered mt-3">
+    <tr>
+      <th>Total Question</th>
+      <td>{{ data.total }}</td>
+    </tr>
+    <tr>
+      <th>Attempt Question</th>
+      <td>{{ data.attempt }}</td>
+    </tr>
+    <tr>
+      <th>Unattempt Question</th>
+      <td>{{ data.unattempt }}</td>
+    </tr>
+    <tr>
+      <th>Correct Answer</th>
+      <td class="text-success fw-bold">{{ data.correct }}</td>
+    </tr>
+    <tr>
+      <th>Incorrect Answer</th>
+      <td class="text-danger fw-bold">{{ data.wrong }}</td>
+    </tr>
+    <tr>
+      <th>Total Marks</th>
+      <td class="fw-bold text-success">
+        {{ data.correct }}/{{ data.total }}
+      </td>
+    </tr>
+  </table>
+
+  <div class="text-center mt-4">
+    <button class="btn btn-danger">
+      ⬇ Download Certificate
+    </button>
+  </div>
+</div>
+
+<!-- ❌ ERROR -->
+<div *ngIf="!loading && data?.status !== 'Success'" class="text-center mt-5">
+  <h4>Result not available</h4>
+</div>

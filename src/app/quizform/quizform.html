@@ -1,0 +1,60 @@
+<!-- src/app/quizform/quizform.html -->
+<div class="quiz-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <div class="quiz-card">
+          <h2 class="text-center mb-2">📝 Quiz Registration</h2>
+          <p class="text-center text-muted">
+            Please fill in your details to start the quiz
+          </p>
+          <hr />
+
+          <form (ngSubmit)="startQuiz()" #f="ngForm">
+
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" name="name" [(ngModel)]="name" placeholder="Enter your full name"
+                required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Mobile Number</label>
+              <input type="tel" class="form-control" name="mobile" [(ngModel)]="mobile"
+                placeholder="Enter mobile number" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" name="email" [(ngModel)]="email" placeholder="Enter email id"
+                required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">College Name</label>
+              <input type="text" class="form-control" name="collegename" [(ngModel)]="collegename"
+                placeholder="Enter college name" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Quiz Code</label>
+              <input type="text" class="form-control" name="quizcode" [(ngModel)]="quizcode"
+                placeholder="Enter quiz code" required />
+            </div>
+
+            <div *ngIf="error" class="alert alert-danger text-center">
+              {{ error }}
+            </div>
+
+            <button type="submit" class="btn btn-start w-100" [disabled]="f.invalid">
+              🚀 Start Quiz
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
